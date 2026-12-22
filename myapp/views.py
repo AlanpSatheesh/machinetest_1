@@ -27,3 +27,10 @@ def addfood(request):
     return Response(foodserializer_obj.errors)
 
 
+@api_view(['GET'])
+def singlefood(request,id):
+    food_data=Food.objects.get(id=id)
+    foodserializer_obj=FoodSerializer(food_data,many=True)
+    json_data=foodserializer_obj.data
+    return Response(json_data)
+    
