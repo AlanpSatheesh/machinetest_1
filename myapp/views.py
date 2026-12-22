@@ -47,3 +47,8 @@ def updatefood(request,id):
 
 
 
+@api_view(['POST'])
+def deletefood(request,id):
+    food_data=Food.objects.get(id=id)
+    food_data.delete()
+    return Response("deleted")
