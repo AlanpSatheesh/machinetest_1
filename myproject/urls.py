@@ -32,3 +32,7 @@ urlpatterns = [
     path("deletecategory</int:id",views.deletecategory)
 
 ]
+urlpatterns +=static(
+    settings.MEDIA_URL,
+    document_root=settings.MEDIA_ROOT
+)
