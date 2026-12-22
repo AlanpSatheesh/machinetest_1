@@ -52,3 +52,21 @@ def deletefood(request,id):
     food_data=Food.objects.get(id=id)
     food_data.delete()
     return Response("deleted")
+
+
+
+@api_view(['GET'])
+def allcategory(request):
+    category_data=Category.objects.all()
+    category_obj=CategorySerializer(category_data,many=True)
+    return Response(category_obj.data)
+
+
+@api_view(['POST'])
+def addcategory(request):
+    print(request.data)
+    categoryserializer_obj=CategorySerializer(data=request.data)
+    if categoryserializer_obj.is_valid():
+         categoryserializer_obj.save()
+         return Response("category added")
+    return Response(categoryserializer_obj.errors)
