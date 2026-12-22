@@ -35,7 +35,7 @@ def singlefood(request,id):
     return Response(json_data)
 
 
-@api_view(['POST'])
+@api_view(['PUT'])
 def updatefood(request,id):
     food_data=Food.objects.get(id=id)
     foodserializer_obj=FoodSerializer(data=request.data,instance=food_data,partial=True)
@@ -43,3 +43,7 @@ def updatefood(request,id):
         foodserializer_obj.save()
         return Response("food added")
     return Response(foodserializer_obj.errors)
+
+
+
+
