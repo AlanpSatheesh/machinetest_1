@@ -70,3 +70,12 @@ def addcategory(request):
          categoryserializer_obj.save()
          return Response("category added")
     return Response(categoryserializer_obj.errors)
+
+
+
+@api_view(['POST'])
+def deletecategory(request,id):
+    c_data=Category.objects.get(id=id)
+    c_data.delete()
+    return Response("deleted")
+
